@@ -19,6 +19,7 @@ export default async function handler(req,res) {
     const result = await (await connectSandboxLifecycle(env)).reconcileWebhook(null,headers,req.body)
     if (!result.verified) return res.status(403).json({ok:false})
     if (result.requiresReview) return res.status(409).json({ok:false})
+    if (result.paid_notifications_pending) return res.status(503).json({ok:false})
     return res.status(200).json({ok:true})
   } catch {
     return res.status(503).json({ok:false})
